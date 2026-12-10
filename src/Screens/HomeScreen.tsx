@@ -10,7 +10,7 @@ type HealthResponse= {
 type Props= NativeStackScreenProps<RootStackParamList, 'Home'>
 const TAG= "--HomeScreen--"
 export const HomeScreen =({route, navigation}: Props)=>{
-    const {userId}= route.params
+    const {userId, name}= route.params
     const [data, setData]= useState("Checking ...")
     console.log("UserId", userId);
 
@@ -37,7 +37,7 @@ export const HomeScreen =({route, navigation}: Props)=>{
     return(
         <SafeAreaView>
         <Text>
-        Welcome Home {userId} you are doing {data}  
+        Welcome Home {name} you are doing {data}  
         </Text>
     </SafeAreaView>
     )
