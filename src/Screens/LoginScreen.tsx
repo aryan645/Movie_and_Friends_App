@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../types/types";
 import { API_BASE_URL } from "../configs/config";
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
 const TAG = "--Login--";
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
@@ -27,9 +27,10 @@ const [submitting, setSubmitting] = useState(false);
   const emailInvalid = email.length > 0 && !isValidEmail;
   const passwordTooShort = password.length > 0 && password.length < 6;
   const isFormValid = isValidEmail && password.length >= 6;
-
+  const disable = !isFormValid || submitting;
+    
   const handleLogin =async () => {
-    if (!isFormValid) return;
+    if (disable) return;
     setError(null)
     setSubmitting(true)
     try {
@@ -46,6 +47,7 @@ const [submitting, setSubmitting] = useState(false);
         });
         const result= await response.json()
         if(response.status===200){
+           await AsyncStorage.setItem("authToken", result.token)
             console.log(TAG, "res:", result);
            navigation.navigate("Home", {
           userId: String(result?.user?.id ?? ""),
@@ -123,7 +125,11 @@ const [submitting, setSubmitting] = useState(false);
             ) : null}
           </View>
 
-          <Button title="Log In" disabled={!isFormValid} onPress={handleLogin} />
+          <Button
+            title={submitting ? "Logging in..." : "Log In"}
+            disabled={disable}
+            onPress={handleLogin}
+          />
 
           <Text style={styles.title}>New to the app</Text>
           <Button title="Register" onPress={handleRegisterClick} />

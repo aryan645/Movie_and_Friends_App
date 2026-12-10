@@ -52,10 +52,7 @@ export const RegisterScreen = ({ navigation }: Props) => {
       const result = await response.json();
       if (response.status === 201) {
         console.log(TAG, "res:", result);
-        navigation.navigate("Home", {
-          userId: String(result?.user?.id ?? ""),
-          name: result?.user?.name ?? "",
-        });
+        navigation.navigate("Login");
       } else {
         setError(result.error || "Registration failed");
         console.log(TAG, "api error:", response.status, result);
