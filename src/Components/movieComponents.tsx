@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import type { Movie } from "./types/types";
+import type { Movie } from "../types/types";
 
 type MovieCardProps = {
   movie: Movie;

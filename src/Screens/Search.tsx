@@ -6,7 +6,7 @@ import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { MainTabParamList } from "../types/types";
 import { API_BASE_URL } from "../configs/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { MovieCard } from "../movieComponents";
+import { MovieCard } from "../Components/movieComponents";
 const TAG="--Search--"
 type Props = BottomTabScreenProps<MainTabParamList, "Search">;
 type Movie={
@@ -77,6 +77,7 @@ export  const Search=({navigation}: Props)=>{
                 </TouchableOpacity>
             </View>
             </View>
+            {error ? <Text style={styles.errorText}>{error}</Text> : null}
            {searchRes &&
             <View style={{flex:1}}>
                 <FlatList
@@ -114,5 +115,11 @@ const styles= StyleSheet.create({
     paddingVertical: 10,
     fontSize: 16,
     marginRight: 12
+  },
+  errorText: {
+    color: "red",
+    fontSize: 13,
+    marginHorizontal: 12,
+    marginTop: 8,
   }
 })
