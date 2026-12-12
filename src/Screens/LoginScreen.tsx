@@ -66,7 +66,7 @@ const [submitting, setSubmitting] = useState(false);
           });
         }
         else {
-        setError(result.error || "Registration failed");
+        setError(result.error || "Login failed");
         console.log(TAG, "api error:", response.status, result);
       }
     } catch (err) {
@@ -135,6 +135,8 @@ const [submitting, setSubmitting] = useState(false);
               </Text>
             ) : null}
           </View>
+
+          {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
           <Button
             title={submitting ? "Logging in..." : "Log In"}

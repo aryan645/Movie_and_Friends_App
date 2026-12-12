@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { MainTabParamList } from "../types/types";
 import { API_BASE_URL } from "../configs/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { MovieCard } from "../movieComponents";
 const TAG="--Search--"
 type Props = BottomTabScreenProps<MainTabParamList, "Search">;
 type Movie={
@@ -21,7 +22,7 @@ type Movie={
 }
 export  const Search=({navigation}: Props)=>{
     const [searchText, setSearchText] = useState<string>("")
-    const [serchRes, setSearchResult]= useState<Movie[]>([])
+    const [searchRes, setSearchResult]= useState<Movie[]>([])
     const [error, setError]= useState<string | null>(null)
     const [loading, setLoading]= useState(false)
     const fetchSearchResult= async()=>{
@@ -52,10 +53,7 @@ export  const Search=({navigation}: Props)=>{
             setLoading(false)
         }
     }
-    useEffect(()=>{
-        console.log(TAG, "SearchResult",serchRes);
-        
-    },[serchRes])
+ 
     return(
         <SafeAreaView style={{flex:1}}>
             <View style={{flexDirection:'row'}}>
@@ -79,6 +77,21 @@ export  const Search=({navigation}: Props)=>{
                 </TouchableOpacity>
             </View>
             </View>
+           {searchRes &&
+            <View style={{flex:1}}>
+                <FlatList
+                data={searchRes}
+                keyExtractor={(item)=>item.id.toString()}
+                renderItem={({item})=>(
+                    <MovieCard 
+                    movie={item}
+                    onPress={() => console.log("Tapped:", item.title)}
+                    />
+    )}
+                >
+
+                </FlatList>
+            </View>}
         </SafeAreaView>
     )
 }
