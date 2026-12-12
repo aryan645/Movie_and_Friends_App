@@ -5,21 +5,19 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../types/types";
 import { API_BASE_URL } from "../configs/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
+import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import type { MainTabParamList } from "../types/types";
 type HealthResponse= {
     status: string
 }
-type Props= NativeStackScreenProps<RootStackParamList, 'Home'>
+type Props= BottomTabScreenProps<MainTabParamList, 'Home'>
 const TAG= "--HomeScreen--"
 export const HomeScreen =({route, navigation}: Props)=>{
     const {userId, name}= route.params
     const [data, setData]= useState("Checking ...")
     console.log("UserId", userId);
 
-   useEffect(()=>{
-    console.log(TAG, "Token", AsyncStorage.getItem("authToken"));
-    
-   },[])
+  
     useEffect(()=>{
        const fetchHealth= async()=>{
         try{

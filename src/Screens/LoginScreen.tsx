@@ -49,10 +49,21 @@ const [submitting, setSubmitting] = useState(false);
         if(response.status===200){
            await AsyncStorage.setItem("authToken", result.token)
             console.log(TAG, "res:", result);
-           navigation.navigate("Home", {
-          userId: String(result?.user?.id ?? ""),
-          name: result?.user?.name ?? "",
-        });
+          navigation.reset({
+            index: 0,
+            routes: [
+              {
+                name: "MainTabs",
+                params: {
+                  screen: "Home",
+                  params: {
+                    userId: String(result?.user?.id ?? ""),
+                    name: result?.user?.name ?? "",
+                  },
+                },
+              },
+            ],
+          });
         }
         else {
         setError(result.error || "Registration failed");

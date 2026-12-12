@@ -6,9 +6,29 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { LoginScreen } from './src/Screens/LoginScreen';
 import { HomeScreen } from './src/Screens/HomeScreen';
-import { RootStackParamList } from './src/types/types';
+import { RootStackParamList , MainTabParamList} from './src/types/types';
 import { RegisterScreen } from './src/Screens/RegisterScreen';
+import { Search } from './src/Screens/Search';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+const Tab= createBottomTabNavigator<MainTabParamList>()
 const Stack= createNativeStackNavigator<RootStackParamList>();
+
+function MainTabs(){
+  return(
+    <Tab.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: "#1e293b" },
+        headerTintColor: "#fff",
+        tabBarStyle: { backgroundColor: "#1e293b" },
+        tabBarActiveTintColor: "#38bdf8",
+        tabBarInactiveTintColor: "#94a3b8",
+      }}
+    >
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Search" component={Search} />
+    </Tab.Navigator>
+  )
+}
 function App() {
   return (
   <NavigationContainer>
@@ -21,8 +41,8 @@ function App() {
       }}
     >
       <Stack.Screen name='Login' component={LoginScreen}/>
-      <Stack.Screen name='Home' component={HomeScreen} />
       <Stack.Screen name="Registger" component={RegisterScreen}/>
+      <Stack.Screen name="MainTabs" component={MainTabs} options={{headerShown:false}} />
     </Stack.Navigator>
     
   </NavigationContainer>
