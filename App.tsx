@@ -10,8 +10,35 @@ import { RootStackParamList , MainTabParamList} from './src/types/types';
 import { RegisterScreen } from './src/Screens/RegisterScreen';
 import { Search } from './src/Screens/Search';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { AuthProvider, useAuth } from './src/Contexts/AuthContext';
+import { SplashScreen } from './src/Screens/SplashScreen';
 const Tab= createBottomTabNavigator<MainTabParamList>()
 const Stack= createNativeStackNavigator<RootStackParamList>();
+
+function RootNavigator(){
+  const {user, isLoading}= useAuth();
+
+
+
+  return(
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: '#1e293b' },
+        headerTintColor: '#fff',
+      }}
+    >{
+      isLoading ?( <Stack.Screen name="Splash" component={SplashScreen} options={{ headerShown: false }}/>):
+      user?( <Stack.Screen name="MainTabs" component={MainTabs} options={{headerShown:false}} />):
+      (<Stack.Group>
+          <Stack.Screen name='Login' component={LoginScreen}/>
+      <Stack.Screen name="Registger" component={RegisterScreen}/>
+      </Stack.Group>)
+    }
+    
+     
+    </Stack.Navigator>
+  )
+}
 
 function MainTabs(){
   return(
@@ -31,21 +58,13 @@ function MainTabs(){
 }
 function App() {
   return (
+    <AuthProvider>
   <NavigationContainer>
     <StatusBar barStyle="light-content" />
-    <Stack.Navigator
-      initialRouteName='Login'
-      screenOptions={{
-        headerStyle: { backgroundColor: '#1e293b' },
-        headerTintColor: '#fff',
-      }}
-    >
-      <Stack.Screen name='Login' component={LoginScreen}/>
-      <Stack.Screen name="Registger" component={RegisterScreen}/>
-      <Stack.Screen name="MainTabs" component={MainTabs} options={{headerShown:false}} />
-    </Stack.Navigator>
     
+    <RootNavigator />
   </NavigationContainer>
+   </AuthProvider>
   );
 }
 

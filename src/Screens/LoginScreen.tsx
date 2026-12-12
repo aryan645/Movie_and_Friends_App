@@ -14,6 +14,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../types/types";
 import { API_BASE_URL } from "../configs/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAuth } from "../Contexts/AuthContext";
 const TAG = "--Login--";
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
@@ -47,23 +48,8 @@ const [submitting, setSubmitting] = useState(false);
         });
         const result= await response.json()
         if(response.status===200){
-           await AsyncStorage.setItem("authToken", result.token)
-            console.log(TAG, "res:", result);
-          navigation.reset({
-            index: 0,
-            routes: [
-              {
-                name: "MainTabs",
-                params: {
-                  screen: "Home",
-                  params: {
-                    userId: String(result?.user?.id ?? ""),
-                    name: result?.user?.name ?? "",
-                  },
-                },
-              },
-            ],
-          });
+          const {login}= useAuth()
+          await login(result.token, result.user)
         }
         else {
         setError(result.error || "Login failed");

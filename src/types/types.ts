@@ -1,7 +1,7 @@
 import type { NavigatorScreenParams } from "@react-navigation/native"
 
 export type MainTabParamList={
-    Home: {userId: string, name: string},
+    Home: undefined,
     Search:undefined
 }
 export type Movie = {
@@ -17,6 +17,7 @@ export type Movie = {
 };
 
 export type RootStackParamList={
+    Splash: undefined
     Login: undefined,
     Registger: undefined,
     MainTabs: NavigatorScreenParams<MainTabParamList>;
